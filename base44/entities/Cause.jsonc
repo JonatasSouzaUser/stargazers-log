@@ -1,0 +1,147 @@
+{
+  "name": "Cause",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Resumo"
+    },
+    "story": {
+      "type": "string",
+      "title": "Hist\u00f3ria autorizada"
+    },
+    "category": {
+      "type": "string",
+      "title": "Categoria",
+      "enum": [
+        "educacao",
+        "empreendedorismo",
+        "outro"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "gray"
+      ]
+    },
+    "city": {
+      "type": "string",
+      "title": "Cidade"
+    },
+    "state": {
+      "type": "string",
+      "title": "Estado"
+    },
+    "goal_amount": {
+      "type": "number",
+      "title": "Meta financeira"
+    },
+    "confirmed_amount": {
+      "type": "number",
+      "title": "Valor confirmado"
+    },
+    "available_amount": {
+      "type": "number",
+      "title": "Valor j\u00e1 dispon\u00edvel"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "title": "Prazo de capta\u00e7\u00e3o"
+    },
+    "partner_id": {
+      "type": "string",
+      "title": "Institui\u00e7\u00e3o parceira"
+    },
+    "partner_name": {
+      "type": "string",
+      "title": "Nome da institui\u00e7\u00e3o parceira"
+    },
+    "image_url": {
+      "type": "string",
+      "title": "Imagem de apresenta\u00e7\u00e3o"
+    },
+    "status": {
+      "type": "string",
+      "title": "Situa\u00e7\u00e3o",
+      "enum": [
+        "captacao",
+        "meta_atingida",
+        "em_execucao",
+        "concluida",
+        "encerrada"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "default": "captacao"
+    },
+    "identity": {
+      "type": "string",
+      "title": "Identifica\u00e7\u00e3o do benefici\u00e1rio",
+      "enum": [
+        "completo",
+        "parcial",
+        "anonimo"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "parcial"
+    },
+    "beneficiary_display": {
+      "type": "string",
+      "title": "Identifica\u00e7\u00e3o p\u00fablica do benefici\u00e1rio"
+    },
+    "support_request_id": {
+      "type": "string",
+      "title": "Solicita\u00e7\u00e3o de origem"
+    },
+    "objective": {
+      "type": "string",
+      "title": "Objetivo da causa"
+    },
+    "results": {
+      "type": "string",
+      "title": "Resultados e presta\u00e7\u00e3o de contas"
+    },
+    "published": {
+      "type": "boolean",
+      "title": "Publicada",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "goal_amount"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

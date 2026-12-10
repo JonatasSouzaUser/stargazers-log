@@ -1,0 +1,120 @@
+{
+  "name": "ExecutionRecord",
+  "type": "object",
+  "properties": {
+    "cause_id": {
+      "type": "string",
+      "title": "Causa"
+    },
+    "cause_title": {
+      "type": "string",
+      "title": "T\u00edtulo da causa"
+    },
+    "stage": {
+      "type": "string",
+      "title": "Etapa"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descri\u00e7\u00e3o da entrega"
+    },
+    "amount_used": {
+      "type": "number",
+      "title": "Valor utilizado"
+    },
+    "evidence": {
+      "type": "array",
+      "title": "Comprovantes e evid\u00eancias",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "file_uri": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "title": "Situa\u00e7\u00e3o",
+      "enum": [
+        "registrado",
+        "verificado",
+        "pendencia"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "registrado"
+    },
+    "beneficiary_confirmed": {
+      "type": "boolean",
+      "title": "Confirmado pelo benefici\u00e1rio"
+    },
+    "admin_verified": {
+      "type": "boolean",
+      "title": "Verificado pela equipe"
+    },
+    "partner_id": {
+      "type": "string",
+      "title": "Institui\u00e7\u00e3o parceira"
+    },
+    "partner_owner_email": {
+      "type": "string",
+      "title": "Respons\u00e1vel pela institui\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "cause_id",
+    "stage",
+    "description"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.partner_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.partner_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.partner_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

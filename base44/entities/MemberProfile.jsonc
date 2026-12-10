@@ -1,0 +1,136 @@
+{
+  "name": "MemberProfile",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "title": "Nome completo"
+    },
+    "email": {
+      "type": "string",
+      "title": "E-mail"
+    },
+    "roles": {
+      "type": "array",
+      "title": "Perfis de participa\u00e7\u00e3o",
+      "items": {
+        "type": "string"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "title": "Telefone"
+    },
+    "city": {
+      "type": "string",
+      "title": "Cidade"
+    },
+    "state": {
+      "type": "string",
+      "title": "Estado"
+    },
+    "bio": {
+      "type": "string",
+      "title": "Sobre"
+    },
+    "organization_name": {
+      "type": "string",
+      "title": "Nome da institui\u00e7\u00e3o"
+    },
+    "organization_type": {
+      "type": "string",
+      "title": "Tipo de institui\u00e7\u00e3o",
+      "enum": [
+        "ong",
+        "instituto",
+        "associacao",
+        "empresa",
+        "escola",
+        "outro"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "gray"
+      ]
+    },
+    "public_name": {
+      "type": "string",
+      "title": "Nome p\u00fablico"
+    },
+    "identity": {
+      "type": "string",
+      "title": "Identifica\u00e7\u00e3o p\u00fablica",
+      "enum": [
+        "completo",
+        "parcial",
+        "anonimo"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "completo"
+    },
+    "website": {
+      "type": "string",
+      "title": "Site"
+    },
+    "staff_functions": {
+      "type": "array",
+      "title": "Fun\u00e7\u00f5es internas",
+      "items": {
+        "type": "string"
+      }
+    },
+    "communication_preferences": {
+      "type": "array",
+      "title": "Prefer\u00eancias de comunica\u00e7\u00e3o",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "full_name",
+    "email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
